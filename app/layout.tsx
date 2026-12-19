@@ -24,8 +24,9 @@ export const metadata: Metadata = {
     siteName: SITE.name,
     type: 'website',
     locale: 'en_IN',
-    images: [{ url: '/icons/icon-512.png', width: 512, height: 512 }],
   },
+  twitter: { card: 'summary_large_image' },
+  keywords: ['borewell drilling Hyderabad', 'borewell contractors Hyderabad', 'borewell rebore Hyderabad', 'robo drilling 6.5 inch', '4.5 inch borewell under roof', 'borewell Serilingampally', 'borewell near me'],
 };
 
 export const viewport: Viewport = { themeColor: '#0a2a5e', width: 'device-width', initialScale: 1 };
@@ -45,7 +46,9 @@ const jsonLd = {
     addressRegion: 'Telangana',
     addressCountry: 'IN',
   },
-  areaServed: 'Hyderabad',
+  areaServed: { '@type': 'City', name: 'Hyderabad' },
+  priceRange: '₹₹',
+  sameAs: [] as string[],
   description,
 };
 
