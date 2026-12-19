@@ -1,0 +1,22 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Website visitors can only CREATE a lead (not read, edit or delete)
+    match /leads/{id} {
+      allow create: if request.resource.data.keys().hasOnly(
+          ['name','phone','area','service','dia','property','space','depth','message','source','status','createdAt',
+           'lat','lng','accuracy','mapLink'])
+        && request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() < 80
+        && request.resource.data.phone is string && request.resource.data.phone.size() < 20
+        && request.resource.data.area is string && request.resource.data.area.size() < 120
+        // need either a typed area or a GPS location
+        && (request.resource.data.area.size() > 0 || request.resource.data.get('lat', null) is number)
+        && (request.resource.data.get('lat', null) == null || (request.resource.data.lat is number && request.resource.data.lng is number))
+        && (request.resource.data.get('mapLink', '') is string && request.resource.data.get('mapLink', '').size() < 120)
+        && request.resource.data.message is string && request.resource.data.message.size() < 1000
+        && request.resource.data.status == 'new'
+        && request.resource.data.createdAt == request.time;
+      allow read, update, delete: if false; // view leads in Firebase Console for now
+    }
+  }
+}
