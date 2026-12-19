@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import HeroArt from '@/components/HeroArt';
 import QuoteForm from '@/components/QuoteForm';
 import Reviews from '@/components/Reviews';
 import PwaClient from '@/components/PwaClient';
@@ -58,14 +58,7 @@ export default function Home({ lang }: { lang: Lang }) {
               </div>
             </div>
             <div className="art">
-              <Image
-                src="/hero.webp"
-                alt={t.heroAlt}
-                width={617}
-                height={422}
-                priority
-                sizes="(max-width: 860px) 100vw, 620px"
-              />
+              <HeroArt alt={t.heroAlt} />
             </div>
           </div>
         </section>

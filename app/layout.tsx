@@ -63,7 +63,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: splashScript }} />
-        <link rel="preload" as="image" href="/splash.webp" />
+        <link rel="preload" as="image" href="/hero.webp" />
       </head>
       <body>
         <Splash />
