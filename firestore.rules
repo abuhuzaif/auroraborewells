@@ -18,5 +18,22 @@ service cloud.firestore {
         && request.resource.data.createdAt == request.time;
       allow read, update, delete: if false; // view leads in Firebase Console for now
     }
+
+    // Customer reviews: anyone can submit one (as not approved).
+    // The website shows only reviews where approved == true.
+    // To approve: Firebase Console > Firestore > reviews > open review > set approved to true.
+    match /reviews/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['name','area','service','charges','comment','lang','approved','createdAt'])
+        && request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 50
+        && request.resource.data.area is string && request.resource.data.area.size() <= 60
+        && request.resource.data.service is int && request.resource.data.service >= 1 && request.resource.data.service <= 5
+        && request.resource.data.charges is int && request.resource.data.charges >= 1 && request.resource.data.charges <= 5
+        && request.resource.data.comment is string && request.resource.data.comment.size() <= 500
+        && request.resource.data.lang in ['en','te']
+        && request.resource.data.approved == false
+        && request.resource.data.createdAt == request.time;
+      allow read: if resource.data.approved == true;
+      allow update, delete: if false;
+    }
   }
 }

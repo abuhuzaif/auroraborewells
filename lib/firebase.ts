@@ -1,7 +1,7 @@
-// Firebase (client) – saves quote requests to Firestore "leads".
+// Firebase (client) – saves quote requests ("leads") and customer reviews ("reviews") in Firestore.
 // If env vars are missing, saving is skipped and WhatsApp still works.
 import { initializeApp, getApps } from 'firebase/app';
-import { getFirestore, addDoc, collection, serverTimestamp } from 'firebase/firestore';
+import { getFirestore, addDoc, collection, serverTimestamp, query, where, limit, getDocs, type Timestamp } from 'firebase/firestore';
 
 const config = {
   apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
@@ -13,6 +13,11 @@ const config = {
 };
 
 export const firebaseReady = Boolean(config.apiKey && config.projectId);
+
+function db() {
+  const app = getApps()[0] ?? initializeApp(config);
+  return getFirestore(app);
+}
 
 export type Lead = {
   name: string;
@@ -34,8 +39,33 @@ export type Lead = {
 
 export async function saveLead(lead: Lead) {
   if (!firebaseReady) return false;
-  const app = getApps()[0] ?? initializeApp(config);
-  const db = getFirestore(app);
-  await addDoc(collection(db, 'leads'), { ...lead, status: 'new', createdAt: serverTimestamp() });
+  await addDoc(collection(db(), 'leads'), { ...lead, status: 'new', createdAt: serverTimestamp() });
   return true;
+}
+
+// ---------- Customer reviews ----------
+// New reviews are saved with approved:false. They show on the website only after
+// the owner sets approved = true in Firebase Console (Firestore > reviews).
+export type ReviewInput = {
+  name: string;
+  area: string;
+  service: number; // 1–5 stars
+  charges: number; // 1–5 stars
+  comment: string;
+  lang: string;
+};
+
+export type Review = ReviewInput & { id: string; createdAt?: Timestamp | null };
+
+export async function saveReview(r: ReviewInput) {
+  if (!firebaseReady) throw new Error('not-configured');
+  await addDoc(collection(db(), 'reviews'), { ...r, approved: false, createdAt: serverTimestamp() });
+}
+
+export async function getApprovedReviews(max = 30): Promise<Review[]> {
+  if (!firebaseReady) return [];
+  const snap = await getDocs(query(collection(db(), 'reviews'), where('approved', '==', true), limit(max)));
+  const list = snap.docs.map((d) => ({ id: d.id, ...(d.data() as Omit<Review, 'id'>) }));
+  // newest first (sorted here, so no Firestore index is needed)
+  return list.sort((a, b) => (b.createdAt?.toMillis?.() ?? 0) - (a.createdAt?.toMillis?.() ?? 0));
 }

@@ -3,6 +3,8 @@ import '@fontsource/archivo/400.css';
 import '@fontsource/archivo/600.css';
 import '@fontsource/archivo/800.css';
 import '@fontsource/archivo/900.css';
+import '@fontsource/noto-sans-telugu/400.css';
+import '@fontsource/noto-sans-telugu/700.css';
 import './globals.css';
 import { SITE } from '@/lib/site';
 
@@ -13,7 +15,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title,
   description,
-  alternates: { canonical: '/' },
+  alternates: { canonical: '/', languages: { en: '/', te: '/te', 'x-default': '/' } },
   manifest: '/manifest.webmanifest',
   icons: { icon: '/icons/icon-192.png', apple: '/icons/apple-touch-icon.png' },
   appleWebApp: { capable: true, title: SITE.name, statusBarStyle: 'black-translucent' },

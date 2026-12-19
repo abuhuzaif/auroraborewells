@@ -1,7 +1,7 @@
 /* Aurora Borewells – global styles (light blue theme) */
 :root{color-scheme:light;--navy:#0a2a5e;--navy2:#071d42;--blue:#1463d6;--blue2:#2b8af0;--sky:#eaf3fd;--ink:#0d1b33;--mute:#4a5a70;--line:#dbe6f3;--wa:#1fa855;--card:#fff}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 "Archivo",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 "Archivo","Noto Sans Telugu",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{line-height:1.05;margin:0 0 .4em;font-weight:900;letter-spacing:-.01em;color:var(--navy)}
 h2{font-size:clamp(30px,4.5vw,46px)}h3{font-size:21px;font-weight:800;line-height:1.2}
 h2.ul::after{content:"";display:block;width:78px;height:5px;border-radius:3px;background:var(--blue);margin-top:12px}
@@ -156,3 +156,44 @@ footer b{color:#fff}
 body.has-install-bar .fab{bottom:150px}
 body.has-install-bar footer{padding-bottom:150px}
 @keyframes ibarIn{from{transform:translateY(120%)}to{transform:none}}
+
+/* Language switch */
+.lang{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border-radius:10px;border:2px solid var(--line);color:var(--navy);font-weight:800;font-size:15px;text-decoration:none;flex:none;background:#fff}
+.lang:hover{border-color:var(--blue);color:var(--blue)}
+nav+.lang{margin-left:8px}
+@media(max-width:860px){.lang{margin-left:auto}header .btn.hcall{margin-left:0}}
+@media(max-width:520px){.lang{padding:0 9px;font-size:14px;gap:4px}.lang svg{display:none}.hcall span{display:none}header .btn.hcall{padding:0 13px}}
+:lang(te) h1{font-size:clamp(32px,4.6vw,50px);line-height:1.2}
+:lang(te) h2{line-height:1.25}
+
+/* Customer reviews */
+.reviews{background:linear-gradient(180deg,#f4f9ff,#fff)}
+.rv-sum{display:flex;flex-wrap:wrap;gap:14px;margin:0 0 26px}
+.rv-sum>div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px;display:flex;align-items:center;gap:10px;box-shadow:0 6px 16px rgba(10,42,94,.06)}
+.rv-sum b{font-size:28px;font-weight:900;color:var(--navy)}
+.rv-sum span{font-weight:700;color:var(--mute)}
+.stars{display:inline-flex;gap:1px;vertical-align:middle}
+.rv-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:18px;margin-bottom:26px}
+.rv{background:#fff;border:1px solid var(--line);border-bottom:4px solid var(--blue);border-radius:14px;padding:18px;display:grid;gap:8px;box-shadow:0 8px 22px rgba(10,42,94,.06)}
+.rv-top{display:flex;align-items:center;gap:12px}
+.rv-top div{display:grid;line-height:1.25}.rv-top b{color:var(--navy)}.rv-top span{font-size:14px;color:var(--mute)}
+.rv-av{width:42px;height:42px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:900;font-size:18px;flex:none}
+.rv-rt{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px;font-weight:700;color:var(--mute)}
+.rv p{margin:2px 0 0;color:var(--ink)}
+.rv small{color:var(--mute);font-size:13px}
+.rv-empty{color:var(--mute);margin:0 0 22px}
+.rv-open{margin-top:4px}
+.rv-form{max-width:760px;box-shadow:0 10px 30px rgba(10,42,94,.12);border:1px solid var(--line)}
+.rv-form h3{margin:0}
+.rv-stars{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.starin{border:1.5px solid #c8d3e0;border-radius:12px;padding:8px 12px 10px;margin:0;min-width:0}
+.starin legend{font-weight:800;font-size:14px;padding:0 4px;color:var(--navy)}
+.starin-row{display:flex;align-items:center;gap:2px}
+.starin label{cursor:pointer;display:grid;place-items:center;width:44px;height:44px}
+.starin input{position:absolute;opacity:0;width:1px;height:1px}
+.starin svg path{fill:#d5deea;transition:fill .15s}
+.starin label.on svg path{fill:#f5b301}
+.starin label:hover svg path{fill:#ffd257}
+.starin input:focus-visible+svg{outline:3px solid var(--blue2);outline-offset:2px;border-radius:6px}
+.starin-v{margin-left:8px;font-weight:800;color:var(--navy)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}

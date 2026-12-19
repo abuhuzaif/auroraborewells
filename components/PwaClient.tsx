@@ -2,6 +2,7 @@
 // Registers the service worker and shows an install bar at the bottom of the screen
 // as soon as the page opens (Android: one-tap Install, iPhone: "Add to Home Screen" steps).
 import { useEffect, useState } from 'react';
+import { DICT, type Lang } from '@/lib/i18n';
 
 type BIPEvent = Event & { prompt: () => Promise<void>; userChoice: Promise<{ outcome: string }> };
 const KEY = 'aurora-install-dismissed';
@@ -16,7 +17,8 @@ function dismissedRecently() {
   }
 }
 
-export default function PwaClient() {
+export default function PwaClient({ lang }: { lang: Lang }) {
+  const T = DICT[lang].install;
   const [deferred, setDeferred] = useState<BIPEvent | null>(null);
   const [ios, setIos] = useState(false);
   const [show, setShow] = useState(false);
@@ -73,20 +75,20 @@ export default function PwaClient() {
 
   if (!show) return null;
   return (
-    <div className="ibar" role="dialog" aria-label="Install Aurora Borewells app">
+    <div className="ibar" role="dialog" aria-label={T.title}>
       <img src="/icons/icon-192.png" alt="" width={44} height={44} />
       <div className="ibar-t">
-        <b>Install Aurora Borewells app</b>
+        <b>{T.title}</b>
         {ios ? (
           <span>
-            Tap <svg width="16" height="16" viewBox="0 0 24 24" aria-label="Share" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 3v12M7 8l5-5 5 5M5 12v8h14v-8" /></svg> Share, then <b>“Add to Home Screen”</b>
+            {T.iosA} <svg width="16" height="16" viewBox="0 0 24 24" aria-label="Share" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 3v12M7 8l5-5 5 5M5 12v8h14v-8" /></svg> {T.iosB} <b>{T.iosC}</b>
           </span>
         ) : (
-          <span>Call &amp; WhatsApp us in one tap from your home screen</span>
+          <span>{T.android}</span>
         )}
       </div>
-      {!ios && <button className="ibar-go" onClick={install}>Install</button>}
-      <button className="ibar-x" onClick={close} aria-label="Close">✕</button>
+      {!ios && <button className="ibar-go" onClick={install}>{T.btn}</button>}
+      <button className="ibar-x" onClick={close} aria-label={T.close}>✕</button>
     </div>
   );
 }
