@@ -197,3 +197,11 @@ nav+.lang{margin-left:8px}
 .starin input:focus-visible+svg{outline:3px solid var(--blue2);outline-offset:2px;border-radius:6px}
 .starin-v{margin-left:8px;font-weight:800;color:var(--navy)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* Splash screen (installed app only) */
+.splash{display:none}
+html.splash-on .splash{display:flex;position:fixed;inset:0;z-index:100;align-items:center;justify-content:center;background:linear-gradient(180deg,#d4e8fb 0%,#eef7fd 49.9%,#0a4f9e 50.1%,#004695 100%);overflow:hidden;transition:opacity .45s ease}
+html.splash-on{overflow:hidden}
+.splash img{position:relative;width:100%;height:100%;object-fit:contain;animation:splashIn .6s ease-out}
+.splash.out{opacity:0}
+@keyframes splashIn{from{transform:scale(1.04);opacity:.6}to{transform:none;opacity:1}}

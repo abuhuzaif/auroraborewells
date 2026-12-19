@@ -7,6 +7,7 @@ import '@fontsource/noto-sans-telugu/400.css';
 import '@fontsource/noto-sans-telugu/700.css';
 import './globals.css';
 import { SITE } from '@/lib/site';
+import Splash from '@/components/Splash';
 
 const title = `${SITE.fullName} – Borewell drilling in Hyderabad`;
 const description = `${SITE.fullName} – ${SITE.rating}★ rated on Justdial, ${SITE.years} years in business. Borewell drilling, old borewell rebore, Robo drilling 6.5 inch, 4.5 inch drilling under roof and 6.5 inch drilling in Hyderabad. Call or WhatsApp for a free quote.`;
@@ -54,10 +55,18 @@ const jsonLd = {
   description,
 };
 
+// Decide before first paint: show the splash only when opened as the installed app (once per launch).
+const splashScript = `try{var q=location.search.indexOf('splash=1')>-1;var s=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;if(q||(s&&!sessionStorage.getItem('aurora-splash'))){document.documentElement.classList.add('splash-on');sessionStorage.setItem('aurora-splash','1')}}catch(e){}`;
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: splashScript }} />
+        <link rel="preload" as="image" href="/splash.webp" />
+      </head>
       <body>
+        <Splash />
         {children}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </body>

@@ -1,6 +1,6 @@
 // Aurora Borewells – simple offline cache
-const CACHE = 'aurora-v1';
-const FILES = ['/', '/index.html', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png'];
+const CACHE = 'aurora-v2';
+const FILES = ['/', '/te', '/manifest.webmanifest', '/splash.webp', '/hero.webp', '/icons/icon-192.png', '/icons/icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)));
   self.skipWaiting();
@@ -17,6 +17,6 @@ self.addEventListener('fetch', e => {
       const copy = r.clone();
       caches.open(CACHE).then(c => c.put(e.request, copy));
       return r;
-    }).catch(() => caches.match(e.request).then(r => r || caches.match('/index.html')))
+    }).catch(() => caches.match(e.request).then(r => r || caches.match('/')))
   );
 });
