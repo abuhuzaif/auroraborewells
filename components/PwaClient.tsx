@@ -32,6 +32,12 @@ export default function PwaClient({ lang }: { lang: Lang }) {
       (navigator as Navigator & { standalone?: boolean }).standalone === true;
     if (standalone || dismissedRecently()) return;
 
+    // Show the install bar only on phones/tablets, never on laptop/PC
+    const uaMobile = /android|iphone|ipad|ipod|mobile/i.test(navigator.userAgent);
+    const touchMac = navigator.userAgent.includes('Mac') && 'ontouchend' in document; // iPad
+    const coarse = window.matchMedia('(pointer: coarse)').matches;
+    if (!((uaMobile || touchMac) && coarse)) return;
+
     // iPhone / iPad Safari: no install prompt exists, so show the steps instead
     const ua = navigator.userAgent;
     const isIos = /iphone|ipad|ipod/i.test(ua) || (ua.includes('Mac') && 'ontouchend' in document);

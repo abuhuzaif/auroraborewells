@@ -1,6 +1,6 @@
 'use client';
 // Customer reviews: list of approved reviews + "Write a review" form with
-// two star ratings (Service and Charges). New reviews wait for owner approval.
+// two star ratings (Service and Charges). New reviews show on the page straight away.
 import { useEffect, useState } from 'react';
 import { getApprovedReviews, saveReview, firebaseReady, type Review } from '@/lib/firebase';
 import { DICT, type Lang } from '@/lib/i18n';
@@ -50,6 +50,7 @@ export default function Reviews({ lang }: { lang: Lang }) {
   const [comment, setComment] = useState('');
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState<{ t: string; c?: string } | null>(null);
+  const [trap, setTrap] = useState(''); // hidden field: only spam bots fill it
 
   useEffect(() => {
     getApprovedReviews().then(setList).catch(() => {}).finally(() => setLoaded(true));
@@ -61,10 +62,22 @@ export default function Reviews({ lang }: { lang: Lang }) {
       setNote({ t: T.err, c: 'err' });
       return;
     }
+    if (trap) return; // bot
+    try {
+      const last = Number(localStorage.getItem('aurora-review-at') || 0);
+      if (Date.now() - last < 24 * 60 * 60 * 1000) {
+        setNote({ t: T.already, c: 'err' });
+        return;
+      }
+    } catch {}
     setBusy(true);
     try {
-      await saveReview({ name: name.trim(), area: area.trim(), service, charges, comment: comment.trim(), lang });
+      const r = { name: name.trim(), area: area.trim(), service, charges, comment: comment.trim(), lang };
+      const id = await saveReview(r);
+      setList((l) => [{ ...r, id, createdAt: null }, ...l]); // show it right away
+      try { localStorage.setItem('aurora-review-at', String(Date.now())); } catch {}
       setNote({ t: T.thanks, c: 'ok' });
+      setOpen(false);
       setName(''); setArea(''); setService(0); setCharges(0); setComment('');
     } catch {
       setNote({ t: firebaseReady ? T.failed : T.notReady, c: 'err' });
@@ -106,6 +119,7 @@ export default function Reviews({ lang }: { lang: Lang }) {
           loaded && <p className="rv-empty">{T.empty}</p>
         )}
 
+        {!open && note?.c === 'ok' && <p className="hint ok rv-done" aria-live="polite">{note.t}</p>}
         {!open ? (
           <button type="button" className="btn bn rv-open" onClick={() => { setOpen(true); setNote(null); }}>
             <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.6 7 .7-5.3 4.7 1.6 7L12 17.3 5.7 21l1.6-7L2 9.3l7-.7z" fill="#f5b301" /></svg>
@@ -121,6 +135,7 @@ export default function Reviews({ lang }: { lang: Lang }) {
               <StarInput id="rvCharges" label={T.rateCharges} value={charges} onChange={setCharges} />
             </div>
             <label className="full">{T.comment}<textarea id="rvComment" value={comment} onChange={(e) => setComment(e.target.value)} maxLength={500} placeholder={T.commentPh} /></label>
+            <input className="hp" tabIndex={-1} autoComplete="off" aria-hidden="true" value={trap} onChange={(e) => setTrap(e.target.value)} name="website" />
             <button type="submit" className="btn bn full" disabled={busy}>{busy ? T.sending : T.submit}</button>
             {note && <p className={`hint full ${note.c ?? ''}`} aria-live="polite">{note.t}</p>}
           </form>

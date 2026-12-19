@@ -205,3 +205,5 @@ html.splash-on{overflow:hidden}
 .splash img{position:relative;width:100%;height:100%;object-fit:contain;animation:splashIn .6s ease-out}
 .splash.out{opacity:0}
 @keyframes splashIn{from{transform:scale(1.04);opacity:.6}to{transform:none;opacity:1}}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.rv-done{margin:0 0 14px;font-size:15px}
