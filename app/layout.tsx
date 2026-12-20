@@ -8,6 +8,7 @@ import '@fontsource/noto-sans-telugu/700.css';
 import './globals.css';
 import { SITE } from '@/lib/site';
 import Splash from '@/components/Splash';
+import GoogleAnalytics from '@/components/GoogleAnalytics';
 
 const title = `${SITE.fullName} – Borewell drilling in Hyderabad`;
 const description = `${SITE.fullName} – ${SITE.rating}★ rated on Justdial, ${SITE.years} years in business. Borewell drilling, old borewell rebore, Robo drilling 6.5 inch, 4.5 inch drilling under roof and 6.5 inch drilling in Hyderabad. Call or WhatsApp for a free quote.`;
@@ -68,6 +69,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <Splash />
         {children}
+        <GoogleAnalytics />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </body>
     </html>
