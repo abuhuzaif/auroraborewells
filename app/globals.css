@@ -60,6 +60,7 @@ header .btn{min-height:44px;padding:0 16px;flex:none}
 .trust svg{flex:none}
 .trust b{display:block;font-size:clamp(24px,3vw,32px);font-weight:900;line-height:1.05}
 .trust span{font-size:14px;color:#cfe0f5}
+.trust b.hrs{font-size:clamp(19px,2.2vw,27px);white-space:nowrap}
 @media(max-width:760px){.trust .wrap{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 0}.trust .ti{padding:6px 10px}.trust .ti:nth-child(3){border-left:0}}
 
 /* Sections */
@@ -120,6 +121,12 @@ footer{background:var(--navy2);color:#a9bfdd;padding:28px 0;font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center}
 footer b{color:#fff}
 footer a{color:#fff;text-decoration:underline}
+footer .social{display:flex;gap:10px}
+footer .so{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;text-decoration:none;transition:transform .15s,filter .15s}
+footer .so:hover{transform:translateY(-2px);filter:brightness(1.1)}
+footer .so-facebook{background:#1877f2}
+footer .so-instagram{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fd5949 45%,#d6249f 60%,#285aeb 90%)}
+footer .so-youtube{background:#ff0000}
 .fab{position:fixed;right:16px;bottom:16px;z-index:30;width:58px;height:58px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.25)}
 .inst{font:inherit;font-weight:800;background:#fff;color:var(--navy);border:0;border-radius:8px;min-height:40px;padding:0 14px;margin-right:10px;cursor:pointer}
 .inst[hidden]{display:none}

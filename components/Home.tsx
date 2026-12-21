@@ -3,7 +3,7 @@ import QuoteForm from '@/components/QuoteForm';
 import Reviews from '@/components/Reviews';
 import PwaClient from '@/components/PwaClient';
 import LangSwitch from '@/components/LangSwitch';
-import { SITE, ICONS, TAG_ICONS, SERVICES, SIZES, waLink } from '@/lib/site';
+import { SITE, ICONS, TAG_ICONS, SERVICES, SIZES, waLink, SOCIAL, SOCIAL_ICONS } from '@/lib/site';
 import { DICT, type Lang } from '@/lib/i18n';
 
 const tel = `tel:+${SITE.phone}`;
@@ -67,7 +67,7 @@ export default function Home({ lang }: { lang: Lang }) {
           <div className="wrap">
             <div className="ti">
               <svg width="36" height="36" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2l3 6.6 7 .7-5.3 4.7 1.6 7L12 17.3 5.7 21l1.6-7L2 9.3l7-.7z" /></svg>
-              <div><b>{SITE.rating} ★</b><span>{SITE.ratingCount} {t.trust.ratings}</span></div>
+              <div><b>{SITE.rating} ★</b><span>{t.trust.ratings}</span></div>
             </div>
             <div className="ti">
               <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M3 10h18M8 3v4M16 3v4" /><path d="M7 14h2M11 14h2M15 14h2M7 17h2M11 17h2" strokeLinecap="round" /></svg>
@@ -79,7 +79,7 @@ export default function Home({ lang }: { lang: Lang }) {
             </div>
             <div className="ti">
               <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" strokeLinecap="round" /></svg>
-              <div><b>{SITE.openTill}</b><span>{t.trust.late}</span></div>
+              <div><b className="hrs">{SITE.hoursShort}</b><span>{t.trust.hours}</span></div>
             </div>
           </div>
         </section>
@@ -151,7 +151,7 @@ export default function Home({ lang }: { lang: Lang }) {
               <p className="lead">{t.quoteLead}</p>
               <a className="big" href={tel}>{SITE.phoneDisplay}</a>
               <p className="ci">{SITE.address} · <a href={SITE.mapUrl} target="_blank" rel="noopener">{t.map}</a></p>
-              <p className="ci">{t.serving} {SITE.openTill}</p>
+              <p className="ci">{t.serving} · {t.open} {SITE.hours}</p>
             </div>
             <QuoteForm lang={lang} />
           </div>
@@ -164,6 +164,20 @@ export default function Home({ lang }: { lang: Lang }) {
             <b>{SITE.fullName}</b> · auroraborewells.in · Serilingampally, Hyderabad · © {new Date().getFullYear()}
             <br />
             Mail ID : <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+          </span>
+          <span className="social">
+            {SOCIAL.filter((x) => x.url).map((x) => (
+              <a
+                key={x.name}
+                href={x.url}
+                target="_blank"
+                rel="noopener"
+                aria-label={`Aurora Borewells on ${x.name}`}
+                title={x.name}
+                className={`so so-${x.name.toLowerCase()}`}
+                dangerouslySetInnerHTML={{ __html: SOCIAL_ICONS[x.name] }}
+              />
+            ))}
           </span>
           <span>Website by MOA Apps Developer&apos;s</span>
         </div>

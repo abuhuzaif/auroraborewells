@@ -10,9 +10,26 @@ export const SITE = {
   mapUrl:
     'https://www.google.com/maps/search/?api=1&query=Aurora+Borewell+Drillers+Gulmohar+Park+Colony+Serilingampally+Hyderabad',
   rating: '4.7',
-  ratingCount: '800',
   years: '27',
-  openTill: '10:30 pm',
+  hours: '6:00 AM – 10:00 PM', // working hours, every day
+  hoursShort: '6 AM – 10 PM',
+};
+
+// Social media pages – shown as icons in the footer.
+// An empty link hides that icon.
+export const SOCIAL = [
+  { name: 'Facebook', url: 'https://www.facebook.com/profile.php?id=61597833932935' },
+  { name: 'Instagram', url: 'https://www.instagram.com/auroraborewels/' },
+  { name: 'YouTube', url: 'https://www.youtube.com/channel/UCnm5bX_1F1RJ2l2fuGZOqbQ' },
+];
+
+export const SOCIAL_ICONS: Record<string, string> = {
+  Facebook:
+    '<svg width="20" height="20" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.7V4.4c-.3 0-1.3-.1-2.5-.1-2.4 0-4.1 1.5-4.1 4.2v2.3H7.5V14h2.7v8z"/></svg>',
+  Instagram:
+    '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="#fff" stroke="none"/></svg>',
+  YouTube:
+    '<svg width="22" height="22" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M22.5 7.2a2.8 2.8 0 0 0-2-2C18.7 4.7 12 4.7 12 4.7s-6.7 0-8.5.5a2.8 2.8 0 0 0-2 2A29 29 0 0 0 1 12a29 29 0 0 0 .5 4.8 2.8 2.8 0 0 0 2 2c1.8.5 8.5.5 8.5.5s6.7 0 8.5-.5a2.8 2.8 0 0 0 2-2A29 29 0 0 0 23 12a29 29 0 0 0-.5-4.8zM9.8 15.1V8.9l5.6 3.1z"/></svg>',
 };
 
 export const waLink = (text = 'Hello Aurora Borewells, I need a borewell quote.') =>
@@ -61,7 +78,7 @@ export const STEPS = [
 ];
 
 export const WHY = [
-  [`${SITE.years} years, ${SITE.rating} ★`, `Rated ${SITE.rating} by ${SITE.ratingCount} customers on Justdial, with "Quick service" as the top mention.`],
+  [`${SITE.years} years, ${SITE.rating} ★`, `Rated ${SITE.rating} on Justdial, with "Quick service" as the top mention.`],
   ['No agents', 'You deal with us directly – clear price, no middleman commission.'],
   ['Right rig for the site', 'Truck rig, Robo rig or low-height rig, depending on your space.'],
   ['Free quote', 'Call or WhatsApp and get a quote with no obligation.'],

@@ -6,7 +6,7 @@ import '@fontsource/archivo/900.css';
 import '@fontsource/noto-sans-telugu/400.css';
 import '@fontsource/noto-sans-telugu/700.css';
 import './globals.css';
-import { SITE } from '@/lib/site';
+import { SITE, SOCIAL } from '@/lib/site';
 import Splash from '@/components/Splash';
 import GoogleAnalytics from '@/components/GoogleAnalytics';
 
@@ -52,7 +52,8 @@ const jsonLd = {
   },
   areaServed: { '@type': 'City', name: 'Hyderabad' },
   priceRange: '₹₹',
-  sameAs: [] as string[],
+  openingHours: 'Mo-Su 06:00-22:00',
+  sameAs: SOCIAL.map((s) => s.url).filter(Boolean),
   description,
 };
 
