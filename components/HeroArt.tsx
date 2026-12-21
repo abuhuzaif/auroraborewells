@@ -1,6 +1,7 @@
-// Home page hero picture with a looping, realistic animation on top (6 s):
-// drilling – the bit turns and dust clouds rise from the bore mouth,
-// then water gushes out, sprays in arcs and spreads over the ground.
+// Home page hero picture with a looping, realistic animation on top (10 s):
+// drilling – the turning bit goes down through top soil, murrum and hard rock
+// while dust clouds rise from the bore mouth; when it reaches groundwater,
+// water gushes out, sprays in arcs and spreads over the ground.
 // Positions are % of the picture; distances use cqw (1% of the picture width).
 import Image from 'next/image';
 
@@ -29,6 +30,7 @@ export default function HeroArt({ alt }: { alt: string }) {
     <div className="ha">
       <Image src="/hero.webp" alt={alt} width={617} height={422} priority sizes="(max-width: 860px) 100vw, 620px" />
       <span className="ha-fx" aria-hidden="true">
+        <span className="ha-bore" />
         <span className="ha-bit" />
         <span className="ha-glow" />
         <span className="ha-mouth ha-drill">

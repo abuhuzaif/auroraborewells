@@ -92,11 +92,11 @@ export default function QuoteForm({ lang }: { lang: Lang }) {
 
   return (
     <form id="qf" onSubmit={onSubmit} noValidate>
-      <label>{L.name}<input id="qName" value={f.name} onChange={set('name')} autoComplete="name" placeholder={L.namePh} maxLength={70} /></label>
-      <label>{L.phone}<input id="qPhone" value={f.phone} onChange={set('phone')} type="tel" autoComplete="tel" inputMode="tel" placeholder={L.phonePh} maxLength={15} /></label>
+      <label>{L.name}<input id="qName" value={f.name} onChange={set('name')} autoComplete="name" maxLength={70} /></label>
+      <label>{L.phone}<input id="qPhone" value={f.phone} onChange={set('phone')} type="tel" autoComplete="tel" inputMode="tel" maxLength={15} /></label>
 
       <div className="full locbox">
-        <label>{L.area}<input id="qArea" value={f.area} onChange={set('area')} placeholder={L.areaPh} maxLength={100} /></label>
+        <label>{L.area}<input id="qArea" value={f.area} onChange={set('area')} maxLength={100} /></label>
         {locStatus !== 'done' ? (
           <button type="button" className="locbtn" onClick={getLocation} disabled={locStatus === 'loading'}>
             <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="currentColor" /></svg>

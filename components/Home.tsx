@@ -160,7 +160,11 @@ export default function Home({ lang }: { lang: Lang }) {
 
       <footer>
         <div className="wrap">
-          <span><b>{SITE.fullName}</b> · auroraborewells.in · Serilingampally, Hyderabad · © {new Date().getFullYear()}</span>
+          <span>
+            <b>{SITE.fullName}</b> · auroraborewells.in · Serilingampally, Hyderabad · © {new Date().getFullYear()}
+            <br />
+            Mail ID : <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+          </span>
           <span>Website by MOA Apps Developer&apos;s</span>
         </div>
       </footer>

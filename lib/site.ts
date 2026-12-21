@@ -5,6 +5,7 @@ export const SITE = {
   url: 'https://auroraborewells.in',
   phone: '919000545384', // with country code, no +
   phoneDisplay: '+91 90005 45384',
+  email: 'auroraborewels@gmail.com',
   address: 'Gulmohar Park Colony, Serilingampally, Hyderabad',
   mapUrl:
     'https://www.google.com/maps/search/?api=1&query=Aurora+Borewell+Drillers+Gulmohar+Park+Colony+Serilingampally+Hyderabad',
