@@ -61,7 +61,7 @@ const en = {
   quoteH: 'Get a free quote',
   quoteLead: 'Fill the form and it opens WhatsApp with your details ready to send. Or call us directly.',
   map: 'Map',
-  serving: 'Serving all of Hyderabad',
+  serving: 'Serving Hyderabad & Secunderabad only',
   open: 'Open',
   form: {
     name: 'Your name', namePh: 'e.g. Ravi Kumar',
@@ -83,6 +83,7 @@ const en = {
     message: 'Message (optional)', messagePh: 'Anything we should know about the site?',
     submit: 'Send on WhatsApp',
     hint: 'Opens WhatsApp – nothing is sent until you press send there.',
+    areaNote: 'We serve only Hyderabad & Secunderabad.',
     err: 'Please add your name, and your area or current location.',
     thanks: 'Thank you! Please press send in WhatsApp. We will call you back soon.',
     // [value sent on WhatsApp, label shown]
@@ -174,7 +175,7 @@ const te: Dict = {
   quoteH: 'ఉచిత కొటేషన్ పొందండి',
   quoteLead: 'ఫారం నింపితే మీ వివరాలతో WhatsApp తెరుచుకుంటుంది. లేదా నేరుగా కాల్ చేయండి.',
   map: 'మ్యాప్',
-  serving: 'హైదరాబాద్ అంతటా సేవ',
+  serving: 'హైదరాబాద్ & సికింద్రాబాద్‌లో మాత్రమే సేవ',
   open: 'సమయం:',
   form: {
     name: 'మీ పేరు', namePh: 'ఉదా. రవి కుమార్',
@@ -196,6 +197,7 @@ const te: Dict = {
     message: 'సందేశం (ఐచ్ఛికం)', messagePh: 'స్థలం గురించి ఏదైనా చెప్పాలా?',
     submit: 'WhatsApp లో పంపండి',
     hint: 'WhatsApp తెరుచుకుంటుంది – అక్కడ Send నొక్కే వరకు ఏమీ పంపబడదు.',
+    areaNote: 'మా సేవ హైదరాబాద్ & సికింద్రాబాద్‌లో మాత్రమే.',
     err: 'దయచేసి మీ పేరు, మీ ఏరియా లేదా ప్రస్తుత లొకేషన్ ఇవ్వండి.',
     thanks: 'ధన్యవాదాలు! WhatsApp లో Send నొక్కండి. మేము త్వరలో కాల్ చేస్తాం.',
     diaOpts: [['4.5 inch', '4.5 అంగుళాలు'], ['6.5 inch', '6.5 అంగుళాలు'], ['Not sure', 'తెలియదు – సలహా ఇవ్వండి']],

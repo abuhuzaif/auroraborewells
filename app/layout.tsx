@@ -50,7 +50,10 @@ const jsonLd = {
     addressRegion: 'Telangana',
     addressCountry: 'IN',
   },
-  areaServed: { '@type': 'City', name: 'Hyderabad' },
+  areaServed: [
+    { '@type': 'City', name: 'Hyderabad' },
+    { '@type': 'City', name: 'Secunderabad' },
+  ],
   priceRange: '₹₹',
   openingHours: 'Mo-Su 06:00-22:00',
   sameAs: SOCIAL.map((s) => s.url).filter(Boolean),
