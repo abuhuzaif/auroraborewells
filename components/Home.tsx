@@ -15,6 +15,7 @@ export default function Home({ lang }: { lang: Lang }) {
       <header>
         <div className="wrap">
           <a className="logo" href={lang === 'te' ? '/te' : '/'} aria-label="Aurora Borewells home">
+            <span className="lmini" aria-hidden="true"><HeroArt alt="" mini /></span>
             <svg width="34" height="42" viewBox="0 0 34 42" aria-hidden="true">
               <defs><linearGradient id="ld" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#2b8af0" /><stop offset="1" stopColor="#0a2a5e" /></linearGradient></defs>
               <path d="M17 1C12 10 3 18 3 27a14 14 0 0 0 28 0C31 18 22 10 17 1z" fill="url(#ld)" />
@@ -24,6 +25,9 @@ export default function Home({ lang }: { lang: Lang }) {
               <b>Aurora <span>Borewells</span></b>
               <svg width="150" height="10" viewBox="0 0 150 10" aria-hidden="true"><path d="M2 8C40 1 100 1 148 6" stroke="#1463d6" strokeWidth="3" fill="none" strokeLinecap="round" /></svg>
             </span>
+          </a>
+          <a className="hmini" href="#quote" aria-label={t.nav.quote} tabIndex={-1}>
+            <HeroArt alt="" mini />
           </a>
           <nav aria-label="Main">
             <a href="#services">{t.nav.services}</a>

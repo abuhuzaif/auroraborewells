@@ -3,6 +3,7 @@
 // while dust clouds rise from the bore mouth; when it reaches groundwater,
 // water gushes out, sprays in arcs and spreads over the ground.
 // Positions are % of the picture; distances use cqw (1% of the picture width).
+// `mini` renders a small copy (header): drop sizes scale with the picture too.
 import Image from 'next/image';
 
 // spray drops: [x cqw, up cqw, delay s, duration s, size px]
@@ -25,10 +26,10 @@ const PUFFS: [number, number, number, number][] = [
   [-1.1, 7.4, 0.00, 5.7], [-0.5, 5.1, 0.20, 4.2], [-3.6, 8.4, 0.40, 5.1], [0.9, 8.0, 0.60, 3.8], [-1.5, 6.1, 0.80, 4.7], [1.6, 6.8, 1.00, 5.8], [-2.6, 6.3, 1.20, 3.6],
 ];
 
-export default function HeroArt({ alt }: { alt: string }) {
+export default function HeroArt({ alt, mini = false }: { alt: string; mini?: boolean }) {
   return (
-    <div className="ha">
-      <Image src="/hero.webp" alt={alt} width={617} height={422} priority sizes="(max-width: 860px) 100vw, 620px" />
+    <div className={mini ? 'ha ha-mini' : 'ha'}>
+      <Image src="/hero.webp" alt={alt} width={617} height={422} priority={!mini} sizes={mini ? '200px' : '(max-width: 860px) 100vw, 620px'} />
       <span className="ha-fx" aria-hidden="true">
         <span className="ha-bore" />
         <span className="ha-bit" />
@@ -45,7 +46,7 @@ export default function HeroArt({ alt }: { alt: string }) {
           <span className="ha-core c2" />
           {SPRAY.map(([x, y, d, t, s], i) => (
             <i key={i} style={{ '--vx': `${x}cqw`, '--vy': `${y}cqw`, animationDelay: `${d}s`, animationDuration: `${t}s` } as React.CSSProperties}>
-              <b style={{ width: s * 1.8, height: s * 1.8, animationDelay: `${d}s`, animationDuration: `${t}s` }} />
+              <b style={{ width: mini ? `${s * 0.3}cqw` : s * 1.8, height: mini ? `${s * 0.3}cqw` : s * 1.8, animationDelay: `${d}s`, animationDuration: `${t}s` }} />
             </i>
           ))}
           <span className="ha-foam" />

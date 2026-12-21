@@ -22,11 +22,24 @@ header .wrap{display:flex;align-items:center;gap:16px;min-height:70px}
 .logo .lt{display:grid;line-height:1}
 .logo b{font-size:25px;font-weight:900;color:var(--navy);letter-spacing:-.02em}
 .logo b span{color:var(--blue)}
+/* small live drilling picture in the header:
+   wide screens – the whole scene next to the logo; phones – the rig & bore part replaces the logo drop */
+.hmini{flex:none;display:block;width:92px;border-radius:10px;overflow:hidden;box-shadow:0 0 0 1px rgba(10,42,94,.12),0 3px 10px rgba(10,42,94,.12);line-height:0}
+.hmini .ha img,.lmini .ha img{width:100%;height:auto}
+.ha-mini .ha-drill i{filter:none}
+.lmini{display:none}
+@media(max-width:1179px) and (min-width:1100px){.hmini{display:none}}
+@media(max-width:520px){
+  .hmini{display:none}
+  .logo>svg{display:none}
+  .lmini{display:block;flex:none;position:relative;width:30px;height:44px;border-radius:7px;overflow:hidden;box-shadow:0 0 0 1px rgba(10,42,94,.15);line-height:0}
+  .lmini .ha{position:absolute;width:72px;left:-10.4px;top:-2.5px}
+}
 nav{display:flex;gap:2px;margin-left:auto;overflow-x:auto}
 nav a{text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:600;font-size:15px;white-space:nowrap;color:var(--ink)}
 nav a:hover{color:var(--blue);background:var(--sky)}
 header .btn{min-height:44px;padding:0 16px;flex:none}
-@media(max-width:860px){nav{display:none}header .btn{margin-left:auto}}
+@media(max-width:1099px){nav{display:none}header .btn{margin-left:auto}}
 
 /* Hero */
 .hero{position:relative;overflow:hidden;background:linear-gradient(180deg,#f6faff 0%,#e7f1fd 100%)}
@@ -171,7 +184,7 @@ body.has-install-bar footer{padding-bottom:150px}
 .lang{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border-radius:10px;border:2px solid var(--line);color:var(--navy);font-weight:800;font-size:15px;text-decoration:none;flex:none;background:#fff}
 .lang:hover{border-color:var(--blue);color:var(--blue)}
 nav+.lang{margin-left:8px}
-@media(max-width:860px){.lang{margin-left:auto}header .btn.hcall{margin-left:0}}
+@media(max-width:1099px){.lang{margin-left:auto}header .btn.hcall{margin-left:0}}
 @media(max-width:520px){.lang{padding:0 9px;font-size:14px;gap:4px}.lang svg{display:none}.hcall span{display:none}header .btn.hcall{padding:0 13px}}
 :lang(te) h1{font-size:clamp(32px,4.6vw,50px);line-height:1.2}
 :lang(te) h2{line-height:1.25}
@@ -284,3 +297,5 @@ html.splash-on .splash{display:flex;flex-direction:column;position:fixed;inset:0
 @keyframes haGlowDown{0%,5%{top:52.8%}18%{top:61.8%}30%{top:70.4%}52%{top:81.6%}58%,100%{top:89.4%}}
 @keyframes haBore{0%,11.8%{clip-path:inset(0 0 0 0)}18%{clip-path:inset(10.4% 0 0 0)}30%{clip-path:inset(31.2% 0 0 0)}52%{clip-path:inset(58.2% 0 0 0)}58%{clip-path:inset(77% 0 0 0)}59%,96%{clip-path:inset(100% 0 0 0)}97%,100%{clip-path:inset(0 0 0 0)}}
 @media (prefers-reduced-motion:reduce){.ha-fx{display:none}}
+/* very small phones: keep logo + language + call on one line */
+@media(max-width:380px){header .wrap{gap:6px}.logo{gap:6px}.logo b{font-size:17px}.logo .lt svg{width:100px}.lang{padding:0 8px;font-size:13px}header .btn.hcall{padding:0 11px}}
