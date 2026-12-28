@@ -82,7 +82,7 @@ export async function POST(req: Request) {
 
   const msgs = (Array.isArray(body.messages) ? body.messages : [])
     .filter((m) => m && (m.role === 'user' || m.role === 'model') && typeof m.text === 'string' && m.text.trim())
-    .slice(-12)
+    .slice(-8)
     .map((m) => ({ role: m.role, parts: [{ text: scrub(m.text.slice(0, 600)) }] }));
   if (!msgs.length || msgs[msgs.length - 1].role !== 'user') return NextResponse.json({ error: 'no question' }, { status: 400 });
 
@@ -137,7 +137,10 @@ export async function POST(req: Request) {
 }
 
 // ---------- Groq (OpenAI-compatible, free tier) ----------
-const GROQ_MODEL = process.env.GROQ_MODEL || 'openai/gpt-oss-120b';
+// Each Groq model has its OWN free limit – if one is used up (429) or missing, the next one is tried.
+// Override with GROQ_MODELS="model-a,model-b" in Vercel if Groq renames models.
+const GROQ_MODELS = (process.env.GROQ_MODELS || 'openai/gpt-oss-120b,openai/gpt-oss-20b,llama-3.3-70b-versatile,qwen/qwen3-32b')
+  .split(',').map((m) => m.trim()).filter(Boolean);
 type GMsg = { role: 'user' | 'model'; parts: { text: string }[] };
 async function askGroq(key: string, msgs: GMsg[], rates: number[] | null, lang: string) {
   const messages: Record<string, unknown>[] = [
@@ -151,16 +154,21 @@ async function askGroq(key: string, msgs: GMsg[], rates: number[] | null, lang: 
         parameters: { type: 'object', properties: { depth_ft: { type: 'number', description: 'Borewell depth in feet' } }, required: ['depth_ft'] },
       } }]
     : undefined;
+  let mi = 0; // which model we are on
   try {
-    for (let round = 0; round < 3; round++) {
+    for (let round = 0; round < 3 + GROQ_MODELS.length; round++) {
+      const model = GROQ_MODELS[mi];
+      if (!model) break;
       const r = await fetch(`${process.env.GROQ_API_BASE || 'https://api.groq.com'}/openai/v1/chat/completions`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${key}` },
-        body: JSON.stringify({ model: GROQ_MODEL, messages, tools, temperature: 0.3, max_tokens: 700 }),
+        body: JSON.stringify({ model, messages, tools, temperature: 0.3, max_tokens: 700 }),
         signal: AbortSignal.timeout(25_000),
       });
       if (!r.ok) {
-        console.error('groq', r.status, (await r.text()).slice(0, 300));
+        console.error('groq', model, r.status, (await r.text()).slice(0, 300));
+        // limit reached / model gone / busy → try the next free model
+        if ([429, 404, 400, 413, 498, 500, 502, 503].includes(r.status) && mi < GROQ_MODELS.length - 1) { mi++; continue; }
         return fallback(lang);
       }
       const j = await r.json();
