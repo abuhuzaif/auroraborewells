@@ -1,6 +1,6 @@
 // AI customer service for auroraborewells.in
 // POST { messages: [{ role: 'user' | 'model', text }] }  →  { reply, wa }
-// Uses the free Google Gemini key in GEMINI_API_KEY (Vercel env / .env.local).
+// AI provider: GROQ_API_KEY (free Groq, preferred) – or GEMINI_API_KEY (Google Gemini) as a fallback.
 // Drilling rates: from lib/chatKnowledge.ts (DRILLING_RATES). Optional: if AURORA_SUPABASE_URL/ANON_KEY are set,
 // they are read live from Aurora Manager instead (Supabase RPC public_drilling_rates).
 // If anything fails (no key, free limit reached, network), the customer is sent to WhatsApp.
@@ -76,8 +76,9 @@ export async function POST(req: Request) {
   const ip = (req.headers.get('x-forwarded-for') || 'x').split(',')[0].trim();
   if (limited(ip)) return NextResponse.json(fallback(lang));
 
+  const groqKey = process.env.GROQ_API_KEY;
   const key = process.env.GEMINI_API_KEY;
-  if (!key) return NextResponse.json(fallback(lang));
+  if (!groqKey && !key) return NextResponse.json(fallback(lang));
 
   const msgs = (Array.isArray(body.messages) ? body.messages : [])
     .filter((m) => m && (m.role === 'user' || m.role === 'model') && typeof m.text === 'string' && m.text.trim())
@@ -86,6 +87,7 @@ export async function POST(req: Request) {
   if (!msgs.length || msgs[msgs.length - 1].role !== 'user') return NextResponse.json({ error: 'no question' }, { status: 400 });
 
   const rates = await getRates();
+  if (groqKey) return NextResponse.json(await askGroq(groqKey, msgs, rates, lang));
   const contents: unknown[] = [...msgs];
   const payload = () => ({
     systemInstruction: { parts: [{ text: systemPrompt(rates) }] },
@@ -104,7 +106,7 @@ export async function POST(req: Request) {
     for (let round = 0; round < 3; round++) {
       const r = await fetch(GEMINI_URL, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key || '' },
         body: JSON.stringify(payload()),
         signal: AbortSignal.timeout(20_000),
       });
@@ -132,4 +134,54 @@ export async function POST(req: Request) {
     console.error('chat error', e);
     return NextResponse.json(fallback(lang));
   }
+}
+
+// ---------- Groq (OpenAI-compatible, free tier) ----------
+const GROQ_MODEL = process.env.GROQ_MODEL || 'openai/gpt-oss-120b';
+type GMsg = { role: 'user' | 'model'; parts: { text: string }[] };
+async function askGroq(key: string, msgs: GMsg[], rates: number[] | null, lang: string) {
+  const messages: Record<string, unknown>[] = [
+    { role: 'system', content: systemPrompt(rates) },
+    ...msgs.map((m) => ({ role: m.role === 'model' ? 'assistant' : 'user', content: m.parts[0].text })),
+  ];
+  const tools = rates
+    ? [{ type: 'function', function: {
+        name: 'estimate_drilling',
+        description: "Exact approximate drilling charge (drilling only, no casing/labour/transport) for a borewell depth in feet, using Aurora's slab rates.",
+        parameters: { type: 'object', properties: { depth_ft: { type: 'number', description: 'Borewell depth in feet' } }, required: ['depth_ft'] },
+      } }]
+    : undefined;
+  try {
+    for (let round = 0; round < 3; round++) {
+      const r = await fetch(`${process.env.GROQ_API_BASE || 'https://api.groq.com'}/openai/v1/chat/completions`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${key}` },
+        body: JSON.stringify({ model: GROQ_MODEL, messages, tools, temperature: 0.3, max_tokens: 700 }),
+        signal: AbortSignal.timeout(25_000),
+      });
+      if (!r.ok) {
+        console.error('groq', r.status, (await r.text()).slice(0, 300));
+        return fallback(lang);
+      }
+      const j = await r.json();
+      const msg = j?.choices?.[0]?.message;
+      const calls: { id: string; function: { name: string; arguments: string } }[] = msg?.tool_calls || [];
+      if (calls.length && rates) {
+        messages.push({ role: 'assistant', content: msg.content || '', tool_calls: calls });
+        for (const c of calls) {
+          let depth = 0;
+          try { depth = Number(JSON.parse(c.function.arguments || '{}').depth_ft) || 0; } catch {}
+          const est = estimateDrilling(depth, rates);
+          messages.push({ role: 'tool', tool_call_id: c.id, content: JSON.stringify({ ...est, note: 'drilling only; casing pipe, labour, transport extra; final price after site visit' }) });
+        }
+        continue;
+      }
+      const text = String(msg?.content || '').trim();
+      if (!text) return fallback(lang);
+      return { reply: text, wa: /whatsapp|వాట్సాప్|call|కాల్|site visit|visit|book/i.test(text) };
+    }
+  } catch (e) {
+    console.error('groq error', e);
+  }
+  return fallback(lang);
 }
