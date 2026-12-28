@@ -146,6 +146,10 @@ export default function AiChat() {
     window.gtag?.('event', 'ai_chat_quick');
   };
 
+  // quick buttons not asked yet – shown again after every answer
+  const asked = new Set(msgs.filter((m) => m.role === 'user').map((m) => m.text));
+  const left = FAQ[lang].filter((f) => !asked.has(f.q));
+
   const lastQ = [...msgs].reverse().find((m) => m.role === 'user')?.text;
 
   return (
@@ -165,9 +169,6 @@ export default function AiChat() {
           </div>
           <div className="aic-body" ref={box}>
             <div className="aic-m bot">{L.hello}</div>
-            {msgs.length === 0 && (
-              <div className="aic-chips">{FAQ[lang].map((f) => <button key={f.q} onClick={() => quick(f)}>{f.q}</button>)}</div>
-            )}
             {msgs.map((m, i) => (
               <div key={i} className={`aic-m ${m.role === 'user' ? 'me' : 'bot'}`}>
                 {m.text}
@@ -177,6 +178,9 @@ export default function AiChat() {
               </div>
             ))}
             {busy && <div className="aic-m bot aic-typing">{L.typing}</div>}
+            {!busy && !form && left.length > 0 && (
+              <div className="aic-chips">{left.map((f) => <button key={f.q} onClick={() => quick(f)}>{f.q}</button>)}</div>
+            )}
             {form && (
               <div className="aic-form">
                 <input placeholder={L.name} value={lead.name} maxLength={70} onChange={(e) => setLead({ ...lead, name: e.target.value })} autoComplete="name" />
