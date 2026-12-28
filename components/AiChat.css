@@ -1,0 +1,38 @@
+/* "Ask Aurora" AI chat – sits above the green WhatsApp button */
+.aic-fab{position:fixed;right:16px;bottom:88px;z-index:31;display:flex;align-items:center;gap:8px;padding:0 18px 0 14px;height:52px;border:0;border-radius:26px;background:#0a2a5e;color:#fff;font:800 15px/1 Archivo,'Noto Sans Telugu',sans-serif;box-shadow:0 6px 18px rgba(10,42,94,.35);cursor:pointer;animation:aicPop .4s ease-out}
+.aic-fab:hover{background:#1463d6}
+body.has-install-bar .aic-fab{bottom:222px}
+@keyframes aicPop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+
+.aic{position:fixed;right:16px;bottom:16px;z-index:60;width:min(380px,calc(100vw - 24px));height:min(600px,calc(100dvh - 32px));display:flex;flex-direction:column;background:#f4f8fd;border-radius:20px;overflow:hidden;box-shadow:0 18px 50px rgba(10,42,94,.35);border:1px solid #d6e2f2;font-family:Archivo,'Noto Sans Telugu',sans-serif;color:#10213f;animation:aicPop .25s ease-out}
+@media (max-width:480px){.aic{right:12px;left:12px;width:auto;bottom:12px;height:calc(100dvh - 24px)}}
+.aic-hd{display:flex;align-items:center;gap:10px;padding:12px 12px 12px 14px;background:linear-gradient(135deg,#0a2a5e,#1463d6);color:#fff}
+.aic-hd img{border-radius:12px;background:#fff}
+.aic-hd div{flex:1;min-width:0}
+.aic-hd b{display:block;font-size:16px}
+.aic-hd small{font-size:12px;opacity:.85}
+.aic-hd button{border:0;background:rgba(255,255,255,.15);color:#fff;width:34px;height:34px;border-radius:50%;font-size:16px;cursor:pointer}
+.aic-body{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.aic-m{max-width:86%;padding:10px 13px;border-radius:16px;font-size:14.5px;line-height:1.45;white-space:pre-wrap;word-wrap:break-word}
+.aic-m.bot{align-self:flex-start;background:#fff;border:1px solid #dbe6f4;border-bottom-left-radius:4px}
+.aic-m.me{align-self:flex-end;background:#1463d6;color:#fff;border-bottom-right-radius:4px}
+.aic-typing{color:#6b7a90;font-style:italic}
+.aic-wa{display:inline-block;margin-top:8px;padding:7px 12px;border-radius:12px;background:#25d366;color:#fff;font-weight:800;font-size:13.5px;text-decoration:none}
+.aic-chips{display:flex;flex-wrap:wrap;gap:8px}
+.aic-chips button{border:1.5px solid #1463d6;background:#fff;color:#0a2a5e;border-radius:18px;padding:7px 12px;font:700 13px Archivo,'Noto Sans Telugu',sans-serif;cursor:pointer;text-align:left}
+.aic-chips button:hover{background:#e7f0fc}
+.aic-form{align-self:stretch;background:#fff;border:1px solid #dbe6f4;border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.aic-form input{border:1.5px solid #c9d7ea;border-radius:10px;padding:10px;font:600 14px Archivo,'Noto Sans Telugu',sans-serif}
+.aic-form div{display:flex;gap:8px}
+.aic-form button{flex:1;border:1.5px solid #c9d7ea;background:#fff;border-radius:10px;padding:10px;font:800 13.5px Archivo,'Noto Sans Telugu',sans-serif;cursor:pointer}
+.aic-form button.aic-ok{background:#0a2a5e;border-color:#0a2a5e;color:#fff}
+.aic-err{color:#c0392b;font-size:13px;margin:0}
+.aic-acts{display:flex;gap:8px;padding:8px 12px 0;background:#fff;border-top:1px solid #e1e9f4}
+.aic-acts a,.aic-acts button{flex:1;text-align:center;border-radius:12px;padding:9px 6px;font:800 13px Archivo,'Noto Sans Telugu',sans-serif;text-decoration:none;cursor:pointer;border:1.5px solid #0a2a5e;background:#fff;color:#0a2a5e}
+.aic-acts a.wa{background:#25d366;border-color:#25d366;color:#fff}
+.aic-in{display:flex;gap:8px;padding:10px 12px;background:#fff}
+.aic-in input{flex:1;min-width:0;border:1.5px solid #c9d7ea;border-radius:22px;padding:11px 15px;font:600 15px Archivo,'Noto Sans Telugu',sans-serif;outline:none}
+.aic-in input:focus{border-color:#1463d6}
+.aic-in button{width:44px;height:44px;border-radius:50%;border:0;background:#1463d6;color:#fff;font-size:18px;cursor:pointer}
+.aic-in button:disabled{opacity:.45;cursor:default}
+.aic-note{margin:0;padding:0 12px 10px;background:#fff;font-size:11px;color:#7a879a;text-align:center}
