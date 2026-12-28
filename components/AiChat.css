@@ -1,13 +1,18 @@
 /* "Ask Aurora" AI chat – sits above the green WhatsApp button */
-.aic-fab{position:fixed;right:16px;bottom:88px;z-index:31;display:flex;align-items:center;gap:8px;padding:0 18px 0 14px;height:52px;border:0;border-radius:26px;background:#0a2a5e;color:#fff;font:800 15px/1 Archivo,'Noto Sans Telugu',sans-serif;box-shadow:0 6px 18px rgba(10,42,94,.35);cursor:pointer;animation:aicPop .4s ease-out}
-.aic-fab:hover{background:#1463d6}
-body.has-install-bar .aic-fab{bottom:222px}
+.aic-fab{position:fixed;right:14px;bottom:86px;z-index:31;display:flex;align-items:center;gap:10px;padding:4px 4px 4px 18px;border:0;border-radius:32px;background:linear-gradient(135deg,#ff8a1f,#f26a0c);color:#fff;font-family:Archivo,'Noto Sans Telugu',sans-serif;box-shadow:0 8px 22px rgba(242,106,12,.45);cursor:pointer;animation:aicPop .4s ease-out,aicNudge 4s ease-in-out 2s infinite}
+.aic-fab:hover{filter:brightness(1.06)}
+.aic-txt{display:flex;flex-direction:column;align-items:flex-start;line-height:1.1}
+.aic-txt b{font-size:16px;font-weight:900}
+.aic-txt small{font-size:11.5px;font-weight:700;opacity:.92}
+.aic-av,.aic-hav{position:relative;display:grid;place-items:center;border-radius:50%;background:#fff;border:3px solid #fff;flex:none}
+.aic-av i,.aic-hav i{position:absolute;right:-1px;bottom:1px;width:12px;height:12px;border-radius:50%;background:#2ecc71;border:2px solid #fff}
+body.has-install-bar .aic-fab{bottom:220px}
+@keyframes aicNudge{0%,86%,100%{transform:none}90%{transform:translateY(-5px)}94%{transform:translateY(0)}97%{transform:translateY(-3px)}}
 @keyframes aicPop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
 
 .aic{position:fixed;right:16px;bottom:16px;z-index:60;width:min(380px,calc(100vw - 24px));height:min(600px,calc(100dvh - 32px));display:flex;flex-direction:column;background:#f4f8fd;border-radius:20px;overflow:hidden;box-shadow:0 18px 50px rgba(10,42,94,.35);border:1px solid #d6e2f2;font-family:Archivo,'Noto Sans Telugu',sans-serif;color:#10213f;animation:aicPop .25s ease-out}
 @media (max-width:480px){.aic{right:12px;left:12px;width:auto;bottom:12px;height:calc(100dvh - 24px)}}
-.aic-hd{display:flex;align-items:center;gap:10px;padding:12px 12px 12px 14px;background:linear-gradient(135deg,#0a2a5e,#1463d6);color:#fff}
-.aic-hd img{border-radius:12px;background:#fff}
+.aic-hd{display:flex;align-items:center;gap:10px;padding:12px 12px 12px 14px;background:linear-gradient(135deg,#ff8a1f,#f26a0c);color:#fff}
 .aic-hd div{flex:1;min-width:0}
 .aic-hd b{display:block;font-size:16px}
 .aic-hd small{font-size:12px;opacity:.85}

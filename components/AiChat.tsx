@@ -10,6 +10,24 @@ import './AiChat.css';
 
 type Msg = { role: 'user' | 'model'; text: string; wa?: boolean };
 
+// Friendly customer-care agent with headset (our own drawing)
+const Agent = ({ size = 44 }: { size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 48 48" aria-hidden="true">
+    <circle cx="24" cy="24" r="24" fill="#ffe7d1" />
+    <path d="M10 46c1-9 7-14 14-14s13 5 14 14z" fill="#1463d6" />
+    <path d="M19 33l5 6 5-6" fill="#fff" />
+    <circle cx="24" cy="21" r="10" fill="#f2b88a" />
+    <path d="M13.5 21c0-7 4.5-11.5 10.5-11.5S34.5 14 34.5 21c-2-4-5-6.5-10.5-6.5S15.5 17 13.5 21z" fill="#2b1a12" />
+    <path d="M14 21a10 10 0 0 1 20 0" fill="none" stroke="#0a2a5e" strokeWidth="2.6" />
+    <rect x="11.5" y="19" width="5" height="8" rx="2.5" fill="#0a2a5e" />
+    <rect x="31.5" y="19" width="5" height="8" rx="2.5" fill="#0a2a5e" />
+    <path d="M34 26c0 4-3 6.5-7 6.5" fill="none" stroke="#0a2a5e" strokeWidth="2" strokeLinecap="round" />
+    <circle cx="26.5" cy="32.5" r="1.8" fill="#0a2a5e" />
+    <circle cx="20.5" cy="21.5" r="1.3" fill="#2b1a12" /><circle cx="27.5" cy="21.5" r="1.3" fill="#2b1a12" />
+    <path d="M21 25.5q3 2.4 6 0" fill="none" stroke="#a0442b" strokeWidth="1.5" strokeLinecap="round" />
+  </svg>
+);
+
 // Ready answers for the quick buttons – no AI used, so they never use up the free AI limit.
 const inr = (n: number) => '₹' + n.toLocaleString('en-IN');
 const r300 = estimateDrilling(300, DRILLING_RATES).drilling_total;
@@ -32,8 +50,9 @@ const FAQ = {
 
 const T = {
   en: {
-    btn: 'Ask Aurora',
-    title: 'Aurora Assistant',
+    btn: 'Customer Care',
+    btnSub: 'Ask us anything',
+    title: 'Aurora Customer Care',
     sub: 'AI help • replies in seconds',
     hello: `Hi! 👋 I'm the Aurora Borewells assistant. Ask me about our services, drilling rates, area or timings. You can write in English, Telugu or Hindi.`,
     ph: 'Type your question…',
@@ -48,8 +67,9 @@ const T = {
     typing: 'typing…',
   },
   te: {
-    btn: 'అరోరాను అడగండి',
-    title: 'అరోరా అసిస్టెంట్',
+    btn: 'కస్టమర్ కేర్',
+    btnSub: 'ఏదైనా అడగండి',
+    title: 'అరోరా కస్టమర్ కేర్',
     sub: 'AI సహాయం • వెంటనే సమాధానం',
     hello: 'నమస్తే! 👋 నేను అరోరా బోర్‌వెల్స్ అసిస్టెంట్‌ని. మా సర్వీసెస్, డ్రిల్లింగ్ రేట్లు, ఏరియా లేదా టైమింగ్స్ గురించి అడగండి. తెలుగు, ఇంగ్లీష్ లేదా హిందీలో రాయవచ్చు.',
     ph: 'మీ ప్రశ్న రాయండి…',
@@ -132,14 +152,14 @@ export default function AiChat() {
     <>
       {!open && (
         <button className="aic-fab" onClick={() => setOpen(true)} aria-label={L.btn}>
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm3 6.5a1.5 1.5 0 1 0 0 .01zm5 0a1.5 1.5 0 1 0 0 .01zm5 0a1.5 1.5 0 1 0 0 .01z"/></svg>
-          <span>{L.btn}</span>
+          <span className="aic-txt"><b>{L.btn}</b><small>{L.btnSub}</small></span>
+          <span className="aic-av"><Agent size={46} /><i /></span>
         </button>
       )}
       {open && (
         <div className="aic" role="dialog" aria-label={L.title}>
           <div className="aic-hd">
-            <img src="/icons/icon-192.png" alt="" width={40} height={40} />
+            <span className="aic-hav"><Agent size={40} /><i /></span>
             <div><b>{L.title}</b><small>{L.sub}</small></div>
             <button onClick={() => setOpen(false)} aria-label="Close">✕</button>
           </div>

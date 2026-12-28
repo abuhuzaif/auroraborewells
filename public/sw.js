@@ -1,5 +1,5 @@
 // Aurora Borewells – simple offline cache
-const CACHE = 'aurora-v4';
+const CACHE = 'aurora-v5';
 const FILES = ['/', '/te', '/manifest.webmanifest', '/hero.webp', '/hero-bore.webp', '/icons/icon-192.png', '/icons/icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)));
